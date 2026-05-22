@@ -1,0 +1,4 @@
+project_id = "rwgbpeumzraipaegxgxe"
+
+[functions.emotion-chat]
+verify_jwt = false

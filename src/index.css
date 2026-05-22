@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lumina — calm, dreamy, AI-aware design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Green & Black theme — dark by default for the signature look */
+    --background: 150 15% 5%;
+    --foreground: 140 30% 95%;
+
+    --card: 150 18% 8%;
+    --card-foreground: 140 30% 95%;
+
+    --popover: 150 20% 7%;
+    --popover-foreground: 140 30% 95%;
+
+    --primary: 142 76% 50%;
+    --primary-foreground: 150 30% 6%;
+    --primary-glow: 142 90% 60%;
+
+    --secondary: 160 60% 35%;
+    --secondary-foreground: 140 30% 95%;
+
+    --muted: 150 15% 12%;
+    --muted-foreground: 140 15% 65%;
+
+    --accent: 130 80% 55%;
+    --accent-foreground: 150 30% 6%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 15%;
+    --input: 150 15% 12%;
+    --ring: 142 76% 50%;
+
+    --radius: 1rem;
+
+    /* Emotion palette — green-tinted */
+    --emo-joy: 75 90% 60%;
+    --emo-calm: 160 70% 55%;
+    --emo-sad: 200 50% 55%;
+    --emo-anger: 10 80% 60%;
+    --emo-fear: 260 40% 55%;
+    --emo-love: 340 75% 65%;
+    --emo-surprise: 50 95% 60%;
+    --emo-neutral: 140 15% 55%;
+
+    /* Gradients */
+    --gradient-aura: linear-gradient(135deg, hsl(142 76% 45%) 0%, hsl(160 80% 40%) 50%, hsl(120 70% 35%) 100%);
+    --gradient-calm: linear-gradient(135deg, hsl(142 76% 50%), hsl(160 80% 55%));
+    --gradient-soft: linear-gradient(180deg, hsl(150 15% 5%), hsl(150 18% 8%));
+    --gradient-glow: radial-gradient(circle at 30% 20%, hsl(142 90% 50% / 0.35), transparent 50%),
+                     radial-gradient(circle at 70% 80%, hsl(160 80% 45% / 0.3), transparent 50%),
+                     radial-gradient(circle at 50% 50%, hsl(120 70% 40% / 0.2), transparent 60%);
+
+    /* Shadows */
+    --shadow-glow: 0 20px 60px -15px hsl(142 76% 50% / 0.5);
+    --shadow-soft: 0 10px 40px -10px hsl(142 50% 20% / 0.4);
+    --shadow-bubble: 0 8px 30px -8px hsl(142 70% 30% / 0.35);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 250 30% 8%;
+    --foreground: 270 30% 95%;
+
+    --card: 250 30% 12%;
+    --card-foreground: 270 30% 95%;
+
+    --popover: 250 30% 12%;
+    --popover-foreground: 270 30% 95%;
+
+    --primary: 285 85% 75%;
+    --primary-foreground: 250 30% 10%;
+    --primary-glow: 270 80% 70%;
+
+    --secondary: 200 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 250 25% 18%;
+    --muted-foreground: 270 15% 70%;
+
+    --accent: 340 70% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 25% 20%;
+    --input: 250 25% 18%;
+    --ring: 285 85% 75%;
+
+    --gradient-soft: linear-gradient(180deg, hsl(250 30% 8%), hsl(260 35% 12%));
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+}
+
+@layer utilities {
+  .bg-aura {
+    background-image: var(--gradient-aura);
+  }
+  .bg-glow {
+    background-image: var(--gradient-glow);
+  }
+  .text-gradient {
+    background: var(--gradient-calm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-bubble {
+    box-shadow: var(--shadow-bubble);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out both; }
+.animate-blob { animation: blob 18s ease-in-out infinite; }
